@@ -7,5 +7,6 @@ export const errorHandler = (err, req, res, next) => {
   res.status(500).json({
     message: `An error occurred while requesting ${req.url}`,
     error: err?.message,
+    customError: false,
   });
 };

@@ -79,6 +79,7 @@ const editProduct = async (req, res, next) => {
       imageIds.length > 0
         ? {
             ...productData,
+            tag: Array.isArray(tag) ? tag : [tag],
             price: Number(price),
             quantity: Number(quantity),
             subCategoryId: subCatId.id,
@@ -87,6 +88,7 @@ const editProduct = async (req, res, next) => {
           }
         : {
             ...productData,
+            tag: Array.isArray(tag) ? tag : [tag],
             price: Number(price),
             quantity: Number(quantity),
             subCategoryId: subCatId.id,
@@ -144,7 +146,9 @@ const getAllProducts = async (req, res, next) => {
 
 const postProduct = async (req, res, next) => {
   if (!req.user.id) {
-    return res.status(409).send("Authentication required");
+    return res
+      .status(409)
+      .send({ success: false, message: "Authentication required" });
   }
   const store = await prisma.store.findUnique({ where: { id: req.user.id } });
   const { name, description, price, quantity, subcategory, currency, tag } =
@@ -174,11 +178,12 @@ const postProduct = async (req, res, next) => {
       return res
         .status(404)
         .send({ success: false, message: "subcategory does not exist" });
+
     await prisma.product.create({
       data: {
         name,
         description,
-        tag,
+        tag: Array.isArray(tag) ? tag : [tag],
         price: Number(price),
         quantity: Number(quantity),
         currency,
