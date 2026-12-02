@@ -73,8 +73,10 @@ const editProduct = async (req, res, next) => {
     const subCatId = await prisma.subCategory.findUnique({
       where: { name: data.subcategory },
     });
+    
 
-    const { category, subcategory, price, quantity, ...productData } = data;
+    const { category, subcategory, price, tag, quantity, ...productData } =
+      data;
     const newProduct =
       imageIds.length > 0
         ? {

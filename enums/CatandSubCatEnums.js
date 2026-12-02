@@ -6,6 +6,8 @@ const categories = {
   "Home & Kitchen": ["Furniture", "Cookware", "Appliances", "Decor"],
 
   Beauty: ["Skincare", "Haircare", "Makeup", "Fragrance"],
+  Accessories: ["Watch"],
 };
 
 module.exports = categories;
+
